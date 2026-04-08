@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ثانوية عمر ابن الخطاب</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #e94560;
+    --accent2: #0f3460;
+    --gold: #f5a623;
+    --light: #f8f8f8;
+    --white: #ffffff;
+    --text-muted: #888;
+    --card-bg: #ffffff;
+    --page-bg: #f0f2f5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--page-bg);
+    color: var(--primary);
+    direction: rtl;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--primary);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .nav-brand {
+    color: var(--accent);
+    font-size: 1.4rem;
+    font-weight: 900;
+    padding: 1rem 0;
+    letter-spacing: 1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 0.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: #ccc;
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* PAGES */
+  .page { display: none; min-height: calc(100vh - 60px); }
+  .page.active { display: block; }
+
+  /* ===== PAGE 1: SCHOOL ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent2) 100%);
+    color: white;
+    padding: 5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 50%, rgba(233,69,96,0.15) 0%, transparent 60%),
+                radial-gradient(circle at 70% 30%, rgba(15,52,96,0.3) 0%, transparent 50%);
+  }
+
+  .hero-content { position: relative; z-index: 1; }
+
+  .school-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 0.4rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero p {
+    font-size: 1.1rem;
+    opacity: 0.85;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.8;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 2.2rem; font-weight: 900; color: var(--gold); }
+  .stat-label { font-size: 0.85rem; opacity: 0.7; margin-top: 4px; }
+
+  .section {
+    padding: 4rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-size: 1.8rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+  }
+
+  .section-title span { color: var(--accent); }
+
+  .section-line {
+    width: 50px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-bottom: 2.5rem;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    border: 1px solid #eee;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+
+  .card-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .icon-red { background: #fff0f3; }
+  .icon-blue { background: #f0f5ff; }
+  .icon-green { background: #f0fff4; }
+  .icon-gold { background: #fffbf0; }
+
+  .card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+  /* ===== PAGE 2: INSCRIPTION ===== */
+  .form-page {
+    background: var(--page-bg);
+    padding: 3rem 1rem;
+  }
+
+  .form-container {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .form-header {
+    background: linear-gradient(135deg, var(--accent2), var(--primary));
+    color: white;
+    padding: 2.5rem 2rem;
+    border-radius: 20px 20px 0 0;
+    text-align: center;
+  }
+
+  .form-header h2 { font-size: 1.8rem; font-weight: 900; }
+  .form-header p { opacity: 0.75; margin-top: 0.5rem; font-size: 0.95rem; }
+
+  .form-body {
+    background: white;
+    padding: 2.5rem 2rem;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+  }
+
+  .form-group { margin-bottom: 1.4rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group label span { color: var(--accent); }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid #e8e8e8;
+    border-radius: 10px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 0.95rem;
+    color: var(--primary);
+    background: #fafafa;
+    transition: border-color 0.2s, background 0.2s;
+    direction: rtl;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: white;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-divider {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 1.5rem 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .form-divider::before, .form-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #eee;
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-submit:hover {
+    background: #c73a52;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(233,69,96,0.35);
+  }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    padding: 1.5rem;
+    background: #f0fff4;
+    border: 1.5px solid #68d391;
+    border-radius: 12px;
+    margin-top: 1rem;
+    color: #276749;
+    font-weight: 600;
+  }
+
+  /* ===== PAGE 3: ABOUT ===== */
+  .about-hero {
+    background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 60%, #16213e 100%);
+    padding: 5rem 2rem;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    background: var(--page-bg);
+    border-radius: 50%;
+  }
+
+  .avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    margin: 0 auto 1.5rem;
+    border: 4px solid rgba(255,255,255,0.2);
+  }
+
+  .about-hero h2 { font-size: 2rem; font-weight: 900; margin-bottom: 0.5rem; }
+  .about-hero .role {
+    display: inline-block;
+    background: rgba(233,69,96,0.3);
+    border: 1px solid var(--accent);
+    padding: 0.3rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+    color: #ff9db0;
+  }
+
+  .about-section {
+    padding: 3rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .info-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 14px;
+    border: 1px solid #eee;
+    text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+
+  .info-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+  .info-label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.3rem; }
+  .info-value { font-size: 1rem; font-weight: 700; color: var(--primary); }
+
+  .skills-section h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: var(--primary);
+  }
+
+  .skill-bar { margin-bottom: 1.2rem; }
+
+  .skill-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .skill-track {
+    height: 8px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    transition: width 1s ease;
+  }
+
+  .hobbies-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 2rem;
+  }
+
+  .hobby-tag {
+    background: white;
+    border: 1.5px solid #e8e8e8;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--accent2);
+    transition: all 0.2s;
+  }
+
+  .hobby-tag:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+
+  .goals-box {
+    background: linear-gradient(135deg, var(--primary), var(--accent2));
+    color: white;
+    padding: 2rem;
+    border-radius: 16px;
+    margin-top: 2rem;
+  }
+
+  .goals-box h3 { font-size: 1.2rem; margin-bottom: 1rem; }
+
+  .goal-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+    opacity: 0.9;
+    line-height: 1.6;
+  }
+
+  .goal-dot {
+    width: 8px;
+    height: 8px;
+    min-width: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    margin-top: 7px;
+  }
+
+  footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.85rem;
+    margin-top: 3rem;
+  }
+
+  footer strong { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand"> معلومات عن الثانوية</div>
+  <ul class="nav-links">
+    <li><a onclick="showPage('page1')" id="link1" class="active">الثانوية</a></li>
+    <li><a onclick="showPage('page2')" id="link2">التسجيل</a></li>
+    <li><a onclick="showPage('page3')" id="link3">من أنا</a></li>
+  </ul>
+</nav>
+
+<!-- ===== PAGE 1 ===== -->
+<div id="page1" class="page active">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="school-badge">الجزائر الوسطى</div>
+      <h1>ثانوية <span>عمر </span><br>ابن الخطاب</h1>
+      <p>نرسم مستقبل أجيال واعدة بالعلم والمعرفة، نحن نؤمن بأن كل طالب هو نجم في انتظار أن يضيء</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">1200+</div>
+          <div class="stat-label">طالب وطالبة</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">85</div>
+          <div class="stat-label">أستاذ متخصص</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">92%</div>
+          <div class="stat-label">نسبة النجاح في الباك</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">38</div>
+          <div class="stat-label">قسم دراسي</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">ما يميّز <span>ثانويتنا</span></h2>
+    <div class="section-line"></div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon icon-red">🎓</div>
+        <h3>تكوين أكاديمي متميز</h3>
+        <p>برامج دراسية مكثفة تشمل العلوم والرياضيات واللغات مع أساتذة ذوي خبرة عالية</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-blue">💻</div>
+        <h3>قسم الإعلام الآلي</h3>
+        <p>مختبر حديث مجهز بأحدث الأجهزة لتعليم البرمجة والتصميم وأساسيات الويب</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-green">🏆</div>
+        <h3>نتائج استثنائية</h3>
+        <p>نسبة نجاح مرتفعة في شهادة البكالوريا مع متفوقين على المستوى الوطني كل سنة</p>
+      </div>
+      <div class="card">
+        <div class="card-icon icon-gold">🌱</div>
+        <h3>بيئة تربوية صحية</h3>
+        <p>فضاءات خضراء ونوادي ثقافية ورياضية لتنمية شخصية الطالب بشكل شامل ومتوازن</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: white; padding: 4rem 2rem;">
+    <div class="section" style="padding: 0;">
+      <h2 class="section-title">الشُعَب <span>الدراسية</span></h2>
+      <div class="section-line"></div>
+      <div class="cards-grid">
+        <div class="card" style="border-top: 4px solid #e94560;">
+          <h3>🔬 العلوم التجريبية</h3>
+          <p>فيزياء، كيمياء، علوم الطبيعة والحياة مع تجارب معملية عملية</p>
+        </div>
+        <div class="card" style="border-top: 4px solid #0f3460;">
+          <h3>📐 الرياضيات</h3>
+          <p>تحليل، جبر، إحصاء وتهيئة للمسابقات العلمية الوطنية والدولية</p>
+        </div>
+        <div class="card" style="border-top: 4px solid #f5a623;">
+          <h3>💼 تسيير واقتصاد</h3>
+          <p>اقتصاد، محاسبة، قانون وأسس التسيير الحديث والريادة</p>
+        </div>
+        <div class="card" style="border-top: 4px solid #38a169;">
+          <h3>📖 آداب وفلسفة</h3>
+          <p>لغة عربية، فلسفة، تاريخ وجغرافيا مع تطوير مهارات التفكير النقدي</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>ثانوية عمر
+ابن الخطاب &copy; 2025 — صُمّم بـ HTML & CSS | مشروع مادة <strong>المعلوماتية</strong></p>
+  </footer>
+</div>
+
+
+<!-- ===== PAGE 2 ===== -->
+<div id="page2" class="page">
+  <div class="form-page">
+    <div class="form-container">
+      <div class="form-header">
+        <h2>📋 التسجيل في الثانوية</h2>
+        <p>يرجى ملء جميع الحقول بدقة</p>
+      </div>
+      <div class="form-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>الاسم <span>*</span></label>
+            <input type="text" placeholder="مثال: محمد">
+          </div>
+          <div class="form-group">
+            <label>اللقب <span>*</span></label>
+            <input type="text" placeholder="مثال: بن علي">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>تاريخ الميلاد <span>*</span></label>
+            <input type="date">
+          </div>
+          <div class="form-group">
+            <label>الجنس <span>*</span></label>
+            <select>
+              <option value="">اختر...</option>
+              <option>ذكر</option>
+              <option>أنثى</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ولاية الإقامة <span>*</span></label>
+          <select>
+            <option value="">اختر الولاية...</option>
+            <option>الجزائر</option>
+            <option>وهران</option>
+            <option>قسنطينة</option>
+            <option>عنابة</option>
+            <option>سطيف</option>
+            <option>تيزي وزو</option>
+            <option>بجاية</option>
+            <option>باتنة</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>الشعبة المطلوبة <span>*</span></label>
+          <select>
+            <option value="">اختر الشعبة...</option>
+            <option>العلوم التجريبية</option>
+            <option>الرياضيات</option>
+            <option>تسيير واقتصاد</option>
+            <option>آداب وفلسفة</option>
+          </select>
+        </div>
+
+        <div class="form-divider">معلومات الاتصال</div>
+
+        <div class="form-group">
+          <label>رقم الهاتف</label>
+          <input type="tel" placeholder="05XX XX XX XX" dir="ltr">
+        </div>
+
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" placeholder="exemple@gmail.com" dir="ltr">
+        </div>
+
+        <div class="form-group">
+          <label>ملاحظات إضافية</label>
+          <textarea rows="3" placeholder="أي معلومات إضافية تريد ذكرها..."></textarea>
+        </div>
+
+        <button class="btn-submit" onclick="submitForm()">إرسال طلب التسجيل ✉️</button>
+
+        <div class="success-msg" id="successMsg">
+          ✅ تم استلام طلبك بنجاح! سيتم التواصل معك قريباً.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===== PAGE 3 ===== -->
+<div id="page3" class="page">
+  <div class="about-hero">
+    <div class="avatar">👤</div>
+    <h2> معمري عادل</h2>
+    <div class="role">طالب في السنة الأولى ثانوي — شعبة العلوم</div>
+    <p style="opacity:0.7; margin-top:1rem; max-width:500px; margin:1rem auto 0; font-size:0.95rem; line-height:1.7;">
+      طالب شغوف بالتكنولوجيا والبرمجة، أحلم بأن أصبح مهندساً في مجال الذكاء الاصطناعي
+    </p>
+  </div>
+
+  <div class="about-section">
+    <div class="info-grid">
+      <div class="info-item">
+        <div class="info-icon">📗</div>
+        <div class="info-label">الشعبة</div>
+        <div class="info-value">علمي</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div class="info-label">المدينة</div>
+        <div class="info-value">الجزائر العاصمة</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🏫</div>
+        <div class="info-label">المستوى</div>
+        <div class="info-value">السنة الأولى ثانوي</div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">⭐</div>
+        <div class="info-label">المعدل العام</div>
+        <div class="info-value">15.8 / 20</div>
+      </div>
+    </div>
+
+    <div class="skills-section">
+      <h3>🛠️ مهاراتي التقنية</h3>
+      <div class="skill-bar">
+        <div class="skill-header"><span>HTML & CSS</span><span>70%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:70%"></div></div>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-header"><span>الرياضيات</span><span>85%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-header"><span>Python (مبتدئ)</span><span>40%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:40%"></div></div>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-header"><span>اللغة الفرنسية</span><span>75%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:75%"></div></div>
+      </div>
+      <div class="skill-bar">
+        <div class="skill-header"><span>اللغة الإنجليزية</span><span>60%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:60%"></div></div>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;">
+      <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:1rem;">🎯 اهتماماتي وهواياتي</h3>
+      <div class="hobbies-grid">
+        <span class="hobby-tag">💻 البرمجة</span>
+        <span class="hobby-tag">📚 القراءة</span>
+        <span class="hobby-tag">⚽ كرة القدم</span>
+        <span class="hobby-tag">🎮 ألعاب الفيديو</span>
+        <span class="hobby-tag">🎨 الرسم الرقمي</span>
+        <span class="hobby-tag">🎵 الموسيقى</span>
+        <span class="hobby-tag">🌐 تصفح الإنترنت</span>
+        <span class="hobby-tag">🔭 علم الفضاء</span>
+      </div>
+    </div>
+
+    <div class="goals-box">
+      <h3>🚀 أهدافي المستقبلية</h3>
+      <div class="goal-item">
+        <div class="goal-dot"></div>
+        <span>الحصول على شهادة البكالوريا بتفوق في شعبة العلوم أو الرياضيات</span>
+      </div>
+      <div class="goal-item">
+        <div class="goal-dot"></div>
+        <span>الالتحاق بمدرسة عليا في الإعلام الآلي أو هندسة التقنيات</span>
+      </div>
+      <div class="goal-item">
+        <div class="goal-dot"></div>
+        <span>تعلم البرمجة الاحترافية وإنشاء تطبيقات مفيدة للمجتمع الجزائري</span>
+      </div>
+      <div class="goal-item">
+        <div class="goal-dot"></div>
+        <span>المساهمة في تطوير الذكاء الاصطناعي وتقنيات المستقبل في الجزائر</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>صفحة التعريف الشخصي — <strong>معمري عادل</strong> | مشروع مادة المعلوماتية 2025</p>
+  </footer>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const num = id.replace('page','');
+    document.getElementById('link'+num).classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  function submitForm() {
+    const inputs = document.querySelectorAll('#page2 input[type=text], #page2 select');
+    let valid = true;
+    inputs.forEach(i => { if(i.value.trim()==='') valid = false; });
+    if(!valid) { alert('يرجى ملء الحقول الإلزامية!'); return; }
+    document.getElementById('successMsg').style.display = 'block';
+    setTimeout(() => document.getElementById('successMsg').style.display='none', 4000);
+  }
+</script>
+</body>
+</html>
